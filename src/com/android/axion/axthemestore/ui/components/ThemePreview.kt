@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.android.axion.axthemestore.R
+import com.android.axion.axthemestore.data.model.StandardComponents
 import com.android.axion.axthemestore.data.model.Theme
 
 @Composable
@@ -34,6 +35,7 @@ fun ThemePreview(
     modifier: Modifier = Modifier,
     isInstalled: Boolean = false,
     compact: Boolean = false,
+    animateUdfps: Boolean = false,
 ) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
@@ -134,6 +136,16 @@ fun ThemePreview(
             }
             "back_gesture" in packageName || "back_gesture" in category -> {
                 BackGesturePreview(Modifier.fillMaxSize())
+            }
+            theme.isUdfps -> {
+                UdfpsPreview(
+                    packageName = packageName,
+                    isAnimation = category == StandardComponents.UDFPS_ANIMATION,
+                    isInstalled = isInstalled,
+                    previewUrl = theme.previewImages.firstOrNull(),
+                    animate = animateUdfps,
+                    modifier = Modifier.fillMaxSize().padding(if (compact) 8.dp else 20.dp),
+                )
             }
             theme.previewImages.isNotEmpty() -> {
                 AsyncNetworkImage(

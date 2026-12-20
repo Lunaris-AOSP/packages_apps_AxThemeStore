@@ -39,12 +39,19 @@ class ThemeEngineProxy(private val context: Context) {
 
         const val SETTINGS_THEME_ENGINE_DATA = "theme_engine_data"
 
+        const val OVERLAY_CATEGORY_PREFIX = "android.theme.customization."
+        private const val OVERLAY_CATEGORY_UDFPS_ICON = "android.theme.customization.udfps_icon"
+        private const val OVERLAY_CATEGORY_UDFPS_ANIMATION =
+            "android.theme.customization.udfps_animation"
+
         private val SYNCED_OVERLAY_CATEGORIES = setOf(
             "android.theme.customization.icon_pack.android",
             "android.theme.customization.icon_pack.systemui",
             "android.theme.customization.back_gesture",
             "android.theme.customization.charging_animation",
             "android.theme.customization.battery_style",
+            OVERLAY_CATEGORY_UDFPS_ICON,
+            OVERLAY_CATEGORY_UDFPS_ANIMATION,
         )
 
         object Category {
@@ -218,6 +225,7 @@ class ThemeEngineProxy(private val context: Context) {
         val updated = buildUpdatedCategoryConfig(config, config.categoryThemes + (category to packageName))
         val saved = saveThemeConfig(updated)
         if (saved) {
+            if (category == OVERLAY_CATEGORY_UDFPS_ICON) clearCustomUdfpsImage()
             workerHandler.post {
                 applyOverlays(packageName, setOfNotNull(oldPackage?.takeIf { it != packageName }))
                 syncOverlayPackagesSettings(updated.categoryThemes)
@@ -253,6 +261,7 @@ class ThemeEngineProxy(private val context: Context) {
         val updated = buildUpdatedCategoryConfig(config, newCategoryThemes)
         val saved = saveThemeConfig(updated)
         if (saved) {
+            if (OVERLAY_CATEGORY_UDFPS_ICON in categories) clearCustomUdfpsImage()
             syncOverlayPackagesSettings(updated.categoryThemes)
             workerHandler.post { applyOverlays(packageName, oldPackages) }
         }
@@ -339,6 +348,15 @@ class ThemeEngineProxy(private val context: Context) {
             }, 500)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to apply overlays for $packageName", e)
+        }
+    }
+
+    /** A custom image picked in settings takes precedence over the theme icon in SystemUI. */
+    private fun clearCustomUdfpsImage() {
+        try {
+            Settings.System.putInt(context.contentResolver, Settings.System.UDFPS_ICON_TYPE, 0)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to clear custom UDFPS image", e)
         }
     }
 

@@ -65,6 +65,7 @@ fun AsyncNetworkImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
+    loadingColor: Color = MaterialTheme.colorScheme.surfaceVariant,
     errorContent: @Composable (() -> Unit)? = null
 ) {
     var loadState by remember(url) { mutableStateOf<ImageLoadState>(ImageLoadState.Loading) }
@@ -101,7 +102,7 @@ fun AsyncNetworkImage(
         is ImageLoadState.Loading -> {
             Box(
                 modifier = modifier
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(loadingColor),
                 contentAlignment = Alignment.Center
             ) {
                 LoadingIndicator(

@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.axion.axthemestore.R
+import com.android.axion.axthemestore.engine.ThemeEngineProxy.Companion.OVERLAY_CATEGORY_PREFIX
 import com.android.axion.axthemestore.ui.components.*
 import com.android.axion.axthemestore.viewmodel.ThemeStoreViewModel
 import com.android.axion.compose.scaffold.AxionScaffold
@@ -181,7 +182,7 @@ fun InstalledComponentsScreen(viewModel: ThemeStoreViewModel, onBackClick: () ->
 }
 
 private fun getCategoryDisplayName(categoryId: String): String =
-    when (categoryId) {
+    when (val id = categoryId.removePrefix(OVERLAY_CATEGORY_PREFIX)) {
         "android" -> "Android Framework"
         "systemui" -> "System UI"
         "wifi",
@@ -191,5 +192,7 @@ private fun getCategoryDisplayName(categoryId: String): String =
         "back_gesture" -> "Back gesture"
         "charging_animation" -> "Charging animation"
         "battery_style" -> "Battery style"
-        else -> categoryId.replace('_', ' ').replaceFirstChar { it.uppercase() }
+        "udfps_icon" -> "UDFPS icon"
+        "udfps_animation" -> "UDFPS animation"
+        else -> id.replace('_', ' ').replaceFirstChar { it.uppercase() }
     }

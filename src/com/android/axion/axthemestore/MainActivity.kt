@@ -27,8 +27,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.android.axion.axthemestore.data.model.StandardComponents
 import com.android.axion.axthemestore.ui.MainScreen
 import com.android.axion.axthemestore.ui.theme.AxThemeStoreTheme
 import com.android.axion.axthemestore.viewmodel.FontViewModel
@@ -39,11 +41,12 @@ class MainActivity : ComponentActivity() {
     private val viewModel: ThemeStoreViewModel by viewModels()
     private val fontViewModel: FontViewModel by viewModels()
     private var fontLaunchRequest by mutableIntStateOf(0)
+    private var categoryLaunchRequest by mutableStateOf<CategoryLaunchRequest?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (savedInstanceState == null && intent.action == ACTION_FONTS) fontLaunchRequest++
+        if (savedInstanceState == null) handleLaunchAction(intent)
 
         setContent {
             AxThemeStoreTheme {
@@ -51,7 +54,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
                 ) {
-                    MainScreen(viewModel, fontViewModel, fontLaunchRequest)
+                    MainScreen(viewModel, fontViewModel, fontLaunchRequest, categoryLaunchRequest)
                 }
             }
         }
@@ -60,10 +63,26 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.action == ACTION_FONTS) fontLaunchRequest++
+        handleLaunchAction(intent)
+    }
+
+    private fun handleLaunchAction(intent: Intent) {
+        when (intent.action) {
+            ACTION_FONTS -> fontLaunchRequest++
+            ACTION_UDFPS_ICONS ->
+                categoryLaunchRequest = CategoryLaunchRequest(StandardComponents.UDFPS_ICON)
+            ACTION_UDFPS_ANIMATIONS ->
+                categoryLaunchRequest = CategoryLaunchRequest(StandardComponents.UDFPS_ANIMATION)
+        }
     }
 
     companion object {
         const val ACTION_FONTS = "com.android.axion.axthemestore.action.FONTS"
+        const val ACTION_UDFPS_ICONS = "com.android.axion.axthemestore.action.UDFPS_ICONS"
+        const val ACTION_UDFPS_ANIMATIONS =
+            "com.android.axion.axthemestore.action.UDFPS_ANIMATIONS"
     }
 }
+
+/** Compared by identity, so opening the same category again is a new request. */
+class CategoryLaunchRequest(val categoryId: String)

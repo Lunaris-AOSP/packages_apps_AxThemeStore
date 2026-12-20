@@ -43,6 +43,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
+import com.android.axion.axthemestore.CategoryLaunchRequest
 import com.android.axion.axthemestore.engine.ThemeEngineProxy
 import com.android.axion.axthemestore.ui.components.CustomizationToolbar
 import com.android.axion.axthemestore.viewmodel.FontViewModel
@@ -55,6 +56,7 @@ fun MainScreen(
     viewModel: ThemeStoreViewModel,
     fontViewModel: FontViewModel,
     fontLaunchRequest: Int = 0,
+    categoryLaunchRequest: CategoryLaunchRequest? = null,
 ) {
     val navController = rememberNavController()
     val startRoute = rememberSaveable { if (fontLaunchRequest > 0) "fonts" else "themes" }
@@ -80,6 +82,13 @@ fun MainScreen(
     }
 
     LaunchedEffect(fontLaunchRequest) { if (fontLaunchRequest > 0) switchSection(true) }
+    LaunchedEffect(categoryLaunchRequest) {
+        categoryLaunchRequest?.let {
+            navController.navigate("category/" + Uri.encode(it.categoryId)) {
+                launchSingleTop = true
+            }
+        }
+    }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {

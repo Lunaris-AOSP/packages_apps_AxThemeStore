@@ -136,6 +136,7 @@ fun storeCategoryColors(key: String): Pair<Color, Color> {
 
 fun storeCategoryIcon(category: String): ImageVector =
     when {
+        "udfps" in category -> Icons.Default.Fingerprint
         "charging" in category -> Icons.Default.Bolt
         "battery" in category -> Icons.Default.BatteryFull
         "navbar" in category -> Icons.Default.SmartButton

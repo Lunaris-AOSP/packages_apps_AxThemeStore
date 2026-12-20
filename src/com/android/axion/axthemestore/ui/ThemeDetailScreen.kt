@@ -44,6 +44,7 @@ import com.android.axion.axthemestore.data.model.ThemeInstallState
 import com.android.axion.axthemestore.data.model.ThemeOverlay
 import com.android.axion.axthemestore.data.model.formatFileSize
 import com.android.axion.axthemestore.data.model.hasUpdate
+import com.android.axion.axthemestore.engine.ThemeEngineProxy.Companion.OVERLAY_CATEGORY_PREFIX
 import com.android.axion.axthemestore.ui.components.*
 import com.android.axion.axthemestore.viewmodel.ThemeStoreViewModel
 import com.android.axion.compose.preferences.ExpressiveSwitch
@@ -101,7 +102,12 @@ fun ThemeDetailScreen(theme: Theme, viewModel: ThemeStoreViewModel, onBackClick:
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            ThemePreview(theme, Modifier.fillMaxWidth().height(232.dp), isInstalled = isInstalled)
+            ThemePreview(
+                theme,
+                Modifier.fillMaxWidth().height(232.dp),
+                isInstalled = isInstalled,
+                animateUdfps = true,
+            )
             Column(
                 Modifier.padding(horizontal = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -336,7 +342,7 @@ private fun ComponentSelectionItem(
 }
 
 private fun getComponentDisplayName(componentId: String): String {
-    return when (componentId) {
+    return when (val id = componentId.removePrefix(OVERLAY_CATEGORY_PREFIX)) {
         "statusbar_wifi",
         "wifi" -> "WiFi Icons"
         "statusbar_signal",
@@ -347,12 +353,14 @@ private fun getComponentDisplayName(componentId: String): String {
         "ui_qs" -> "QuickSettings Style"
         "ui_volume" -> "Volume Panel Style"
         "ui_style" -> "UI Style"
-        else -> componentId.replaceFirstChar { it.uppercase() }
+        "udfps_icon" -> "UDFPS Icon"
+        "udfps_animation" -> "UDFPS Animation"
+        else -> id.replace('_', ' ').replaceFirstChar { it.uppercase() }
     }
 }
 
 private fun getComponentDescription(componentId: String): String {
-    return when (componentId) {
+    return when (componentId.removePrefix(OVERLAY_CATEGORY_PREFIX)) {
         "statusbar_wifi",
         "wifi" -> "WiFi signal indicators in status bar"
         "statusbar_signal",
@@ -363,6 +371,8 @@ private fun getComponentDescription(componentId: String): String {
         "ui_qs" -> "QuickSettings tiles and brightness slider style"
         "ui_volume" -> "Volume panel appearance"
         "ui_style" -> "Overall UI appearance"
+        "udfps_icon" -> "Fingerprint icon on the lock screen"
+        "udfps_animation" -> "Animation while the fingerprint is being read"
         else -> "Theme component"
     }
 }
@@ -591,7 +601,10 @@ private fun InstallSection(
                     ) {
                         Text(
                             text =
-                                stringResource(R.string.downloading, installState.currentOverlay),
+                                stringResource(
+                                    R.string.downloading,
+                                    getComponentDisplayName(installState.currentOverlay),
+                                ),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         Text(

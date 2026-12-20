@@ -57,6 +57,10 @@ data class Theme(
     
     val isLocal: Boolean
         get() = category == "local" || id.startsWith("local_")
+
+    val isUdfps: Boolean
+        get() = category == StandardComponents.UDFPS_ICON ||
+            category == StandardComponents.UDFPS_ANIMATION
 }
 
 data class ThemeOverlay(
@@ -132,6 +136,8 @@ object StandardComponents {
     const val BACK_GESTURE = "back_gesture"
     const val CHARGING_ANIMATION = "charging_animation"
     const val BATTERY_STYLE = "battery_style"
+    const val UDFPS_ICON = "udfps_icon"
+    const val UDFPS_ANIMATION = "udfps_animation"
 }
 
 data class IconPack(
