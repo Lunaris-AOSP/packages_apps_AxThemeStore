@@ -126,8 +126,12 @@ fun ThemeStoreScreen(
                     onThemeClick = onThemeClick,
                 )
             } else {
+                val browseUiState =
+                    remember(uiState) {
+                        uiState.copy(themes = uiState.themes.filterNot { it.isUdfps })
+                    }
                 BrowseScreen(
-                    uiState,
+                    browseUiState,
                     themeStates,
                     browseState,
                     onSearchClick = { isSearchActive = true },

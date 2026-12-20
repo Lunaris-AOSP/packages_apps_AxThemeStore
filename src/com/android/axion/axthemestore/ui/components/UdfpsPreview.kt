@@ -40,6 +40,7 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -48,17 +49,15 @@ import kotlinx.coroutines.withContext
 import org.xmlpull.v1.XmlPullParser
 
 private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
-private const val MIN_FRAME_MS = 16L
 
-private class UdfpsFrames(
+internal class UdfpsFrames(
     private val resources: Resources,
     private val ids: List<Int>,
-    val durations: List<Int>,
+    private val durations: List<Int>,
     size: Int,
 ) {
     val count = ids.size
     private val sampleSize: Int
-    // One frame on screen, one possibly still being drawn and one to decode into.
     private val buffers = arrayOfNulls<Bitmap>(3)
     private var next = 0
 
@@ -68,6 +67,14 @@ private class UdfpsFrames(
         var sample = 1
         while (max(options.outWidth, options.outHeight) / (sample * 2) >= size) sample *= 2
         sampleSize = sample
+    }
+
+    fun timeline(interval: Float): FloatArray {
+        val times = FloatArray(count + 1)
+        for (i in 0 until count) {
+            times[i + 1] = times[i] + ceil(max(durations[i], 1) / interval) * interval
+        }
+        return times
     }
 
     fun decode(index: Int): Bitmap? {
@@ -91,10 +98,31 @@ private class UdfpsFrames(
     }
 }
 
-/**
- * The sensor area as the lock screen shows it: the UDFPS icon or animation on a dark disc.
- * Installed overlays are read from their package, others use the catalog's preview image.
- */
+internal suspend fun playUdfpsFrames(
+    frames: UdfpsFrames,
+    refreshRate: Float,
+    onFrame: (ImageBitmap) -> Unit,
+) {
+    val times = frames.timeline(1000f / max(refreshRate, 1f))
+    val length = times.last()
+    val start = SystemClock.uptimeMillis()
+    var shown = -1L
+    while (true) {
+        val elapsed = SystemClock.uptimeMillis() - start
+        val loop = (elapsed / length).toLong()
+        val position = elapsed - loop * length
+        var index = 0
+        while (index + 1 < frames.count && times[index + 1] <= position) index++
+        val sequence = loop * frames.count + index
+        if (sequence != shown) {
+            shown = sequence
+            withContext(Dispatchers.IO) { frames.decode(index) }?.let { onFrame(it.asImageBitmap()) }
+        }
+        val next = start + (loop * length + times[index + 1]).toLong()
+        delay(max(next - SystemClock.uptimeMillis(), 1L))
+    }
+}
+
 @Composable
 fun UdfpsPreview(
     packageName: String,
@@ -136,16 +164,7 @@ fun UdfpsPreview(
             unavailable = image == null
         } else {
             lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                while (true) {
-                    for (index in 0 until frames.count) {
-                        val start = SystemClock.uptimeMillis()
-                        withContext(Dispatchers.IO) { frames.decode(index) }
-                            ?.let { image = it.asImageBitmap() }
-                        val elapsed = SystemClock.uptimeMillis() - start
-                        val duration = max(frames.durations[index].toLong(), MIN_FRAME_MS)
-                        delay(max(duration - elapsed, 1L))
-                    }
-                }
+                playUdfpsFrames(frames, context.display.refreshRate) { image = it }
             }
         }
     }
@@ -159,6 +178,7 @@ fun UdfpsPreview(
             contentAlignment = Alignment.Center,
         ) {
             val current = image
+            val showCatalog = fromCatalog || unavailable
             if (current != null) {
                 Image(
                     bitmap = current,
@@ -166,9 +186,7 @@ fun UdfpsPreview(
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit,
                 )
-            } else if (!fromCatalog && !unavailable) {
-                // The installed overlay is about to be shown.
-            } else if (previewUrl != null) {
+            } else if (showCatalog && previewUrl != null) {
                 AsyncNetworkImage(
                     url = previewUrl,
                     contentDescription = null,
@@ -177,7 +195,7 @@ fun UdfpsPreview(
                     loadingColor = Color.Black,
                     errorContent = { UdfpsPlaceholder() },
                 )
-            } else {
+            } else if (showCatalog) {
                 UdfpsPlaceholder()
             }
         }
@@ -209,7 +227,7 @@ private fun loadUdfpsIcon(context: Context, packageName: String, size: Int): Bit
     )
 }
 
-private fun loadUdfpsFrames(context: Context, packageName: String, size: Int): UdfpsFrames? {
+internal fun loadUdfpsFrames(context: Context, packageName: String, size: Int): UdfpsFrames? {
     val resources = context.packageManager.getResourcesForApplication(packageName)
     val id = resources.getIdentifier("udfps_animation", "drawable", packageName)
     if (id == 0) return null

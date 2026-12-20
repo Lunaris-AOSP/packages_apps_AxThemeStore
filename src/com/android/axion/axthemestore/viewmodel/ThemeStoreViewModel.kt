@@ -78,8 +78,7 @@ class ThemeStoreViewModel(application: Application) : AndroidViewModel(applicati
         loadSearchHistory()
     }
     
-    /** UDFPS themes have no effect without an under-display fingerprint sensor. */
-    private val hasUdfps by lazy {
+    val hasUdfps by lazy {
         runCatching {
             getApplication<Application>().getSystemService(FingerprintManager::class.java)
                 ?.sensorPropertiesInternal

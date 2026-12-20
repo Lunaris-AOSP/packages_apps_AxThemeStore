@@ -351,7 +351,6 @@ class ThemeEngineProxy(private val context: Context) {
         }
     }
 
-    /** A custom image picked in settings takes precedence over the theme icon in SystemUI. */
     private fun clearCustomUdfpsImage() {
         try {
             Settings.System.putInt(context.contentResolver, Settings.System.UDFPS_ICON_TYPE, 0)

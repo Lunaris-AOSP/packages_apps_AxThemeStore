@@ -43,12 +43,13 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
-import com.android.axion.axthemestore.CategoryLaunchRequest
 import com.android.axion.axthemestore.engine.ThemeEngineProxy
 import com.android.axion.axthemestore.ui.components.CustomizationToolbar
+import com.android.axion.axthemestore.ui.components.StoreSection
 import com.android.axion.axthemestore.viewmodel.FontViewModel
 import com.android.axion.axthemestore.viewmodel.NavbarViewModel
 import com.android.axion.axthemestore.viewmodel.ThemeStoreViewModel
+import com.android.axion.axthemestore.viewmodel.UdfpsViewModel
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
@@ -56,7 +57,6 @@ fun MainScreen(
     viewModel: ThemeStoreViewModel,
     fontViewModel: FontViewModel,
     fontLaunchRequest: Int = 0,
-    categoryLaunchRequest: CategoryLaunchRequest? = null,
 ) {
     val navController = rememberNavController()
     val startRoute = rememberSaveable { if (fontLaunchRequest > 0) "fonts" else "themes" }
@@ -64,15 +64,16 @@ fun MainScreen(
     val context = LocalContext.current
     val entry by navController.currentBackStackEntryAsState()
     val route = entry?.destination?.route
+    val section = StoreSection.entries.find { it.route == route }
     var searchingThemes by remember { mutableStateOf(false) }
     val toolbarVisible =
-        (route == "themes" || route == "fonts") &&
+        section != null &&
             !(route == "themes" && searchingThemes) &&
             !WindowInsets.isImeVisible
     val toolbarPadding = if (toolbarVisible) 96.dp else 20.dp
 
-    fun switchSection(fonts: Boolean) {
-        val destination = if (fonts) "fonts" else "themes"
+    fun switchSection(target: StoreSection) {
+        val destination = target.route
         if (navController.currentDestination?.route == destination) return
         navController.navigate(destination) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -81,14 +82,7 @@ fun MainScreen(
         }
     }
 
-    LaunchedEffect(fontLaunchRequest) { if (fontLaunchRequest > 0) switchSection(true) }
-    LaunchedEffect(categoryLaunchRequest) {
-        categoryLaunchRequest?.let {
-            navController.navigate("category/" + Uri.encode(it.categoryId)) {
-                launchSingleTop = true
-            }
-        }
-    }
+    LaunchedEffect(fontLaunchRequest) { if (fontLaunchRequest > 0) switchSection(StoreSection.FONTS) }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -170,6 +164,15 @@ fun MainScreen(
             composable("fonts") {
                 FontCustomizationScreen(fontViewModel, bottomPadding = toolbarPadding)
             }
+            composable("udfps") {
+                val udfpsViewModel: UdfpsViewModel = composeViewModel()
+                UdfpsCustomizationScreen(
+                    udfpsViewModel,
+                    viewModel,
+                    onThemeClick = { navController.navigate("detail/" + Uri.encode(it.id)) },
+                    bottomPadding = toolbarPadding,
+                )
+            }
             composable("navbar_styles") {
                 val navbarViewModel: NavbarViewModel = composeViewModel()
                 NavbarCustomizationScreen(
@@ -227,7 +230,12 @@ fun MainScreen(
                 fadeOut(motion.fastEffectsSpec()) +
                     slideOutVertically(motion.fastSpatialSpec()) { it / 2 },
         ) {
-            CustomizationToolbar(fontsSelected = route == "fonts", onSelect = ::switchSection)
+            CustomizationToolbar(
+                sections =
+                    StoreSection.entries.filter { it != StoreSection.UDFPS || viewModel.hasUdfps },
+                selected = section ?: StoreSection.UI,
+                onSelect = ::switchSection,
+            )
         }
     }
 }

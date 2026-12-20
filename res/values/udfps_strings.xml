@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="store_tab_udfps">UDFPS</string>
+    <string name="store_udfps_customization">Fingerprint customization</string>
+    <string name="udfps_headline">Make your mark.</string>
+    <string name="udfps_intro">Your fingerprint, your way.</string>
+    <string name="udfps_lock_screen">Lock screen</string>
+    <string name="udfps_aod">Always-on</string>
+    <string name="udfps_hold_hint">Touch and hold the sensor</string>
+    <string name="udfps_play">Play animation</string>
+    <string name="udfps_preview_description">Preview of the fingerprint sensor on the lock screen</string>
+    <string name="udfps_size">Animation size</string>
+    <string name="udfps_position">Vertical position</string>
+    <string name="udfps_percent">%d%%</string>
+    <string name="udfps_dp" translatable="false">%+d dp</string>
+    <string name="udfps_centered">Centered</string>
+    <string name="udfps_reset_animation">Reset size and position</string>
+    <string name="udfps_need_animation">Apply an animation below to adjust it.</string>
+    <string name="udfps_custom_image">Custom image</string>
+    <string name="udfps_custom_image_summary">Use a picture or GIF as your icon</string>
+    <string name="udfps_custom_image_active">Shown instead of the theme icon</string>
+    <string name="udfps_remove_image">Remove custom image</string>
+    <string name="udfps_show_on_aod">Show icon on always-on display</string>
+    <string name="udfps_show_on_aod_summary">Use your icon instead of the default outline</string>
+    <string name="udfps_show_on_aod_unavailable">Choose an icon first</string>
+    <string name="udfps_icons">Icons</string>
+    <string name="udfps_animations">Animations</string>
+    <string name="udfps_default_icon">Use default icon</string>
+    <string name="udfps_default_animation">Turn off animation</string>
+    <string name="udfps_search_icons">Search icons</string>
+    <string name="udfps_search_animations">Search animations</string>
+    <string name="udfps_no_themes">Nothing to show</string>
+    <string name="udfps_image_applied">Custom image applied</string>
+    <string name="udfps_image_too_large">Animated images can be up to 2 MB</string>
+    <string name="udfps_image_failed">Couldn’t use this image. Try another one.</string>
+    <string name="udfps_save_failed">Couldn’t save the change. Try again.</string>
+</resources>
