@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0 --><resources>
+    <string name="store_tab_ui">Giao diện</string>
+    <string name="store_tab_fonts">Phông chữ</string>
+    <string name="store_ui_customization">Tùy chỉnh giao diện</string>
+    <string name="store_font_customization">Tùy chỉnh phông chữ</string>
+    <string name="font_headline">Chọn chất riêng.</string>
+    <string name="font_intro">Diện mạo mới trên từng nét chữ.</string>
+    <string name="font_current">Phông chữ hiện tại</string>
+    <string name="font_default">Mặc định</string>
+    <string name="font_bundled">Trên thiết bị</string>
+    <string name="font_github">GitHub</string>
+    <string name="font_import">Nhập phông chữ</string>
+    <string name="font_import_description">Chọn tệp TTF hoặc OTF</string>
+    <string name="font_search">Tìm phông chữ</string>
+    <string name="font_download_preview">Tải để xem trước</string>
+    <string name="font_saved">Đã tải xuống</string>
+    <string name="font_preview">Xem trước</string>
+    <string name="font_preview_description">Xem trước phông chữ trước khi áp dụng.</string>
+    <string name="font_apply">Áp dụng phông chữ</string>
+    <string name="font_delete">Xóa</string>
+    <string name="font_deleting">Đang xóa phông chữ</string>
+    <string name="font_deleted">Đã xóa phông chữ tải xuống</string>
+    <string name="font_sample_title">Bầu trời xanh ngắt</string>
+    <string name="font_sample_subtitle">Nắng sớm rọi qua kẽ lá.</string>
+    <string name="font_sample_body">Những chi tiết nhỏ tạo nên khác biệt lớn. Chọn một kiểu chữ dễ đọc và hợp mắt cho mỗi ngày.</string>
+    <string name="font_try_text">Nhập văn bản để thử</string>
+    <string name="font_loading_preview">Đang chuẩn bị xem trước</string>
+    <string name="font_applying">Đang áp dụng phông chữ</string>
+    <string name="font_applied">Đã áp dụng phông chữ</string>
+    <string name="font_resetting">Đang đặt lại phông chữ</string>
+    <string name="font_reset_done">Đã khôi phục phông chữ mặc định</string>
+    <string name="font_restarting">Đang khởi động lại</string>
+    <string name="font_operation_failed">Không thể cập nhật phông chữ</string>
+    <string name="font_service_failed">Không thể gửi phông tới dịch vụ phông hệ thống. Hãy khởi động lại thiết bị và thử lại.</string>
+    <string name="font_catalog_failed">Không thể tải phông chữ từ GitHub</string>
+    <string name="font_offline">Đang hiện các phông đã lưu</string>
+    <string name="font_catalog_empty">Chưa có phông chữ nào</string>
+    <string name="font_no_results">Không có phông chữ phù hợp</string>
+    <string name="font_no_results_hint">Hãy thử tên khác hoặc đổi bộ sưu tập.</string>
+    <string name="font_github_description">Bộ sưu tập phông chữ từ Lunaris. Tải về để dùng thử.</string>
+    <string name="font_loading">Đang tải phông chữ</string>
+    <string name="font_reset">Đặt lại phông chữ</string>
+    <string name="font_reset_title">Khôi phục phông chữ mặc định?</string>
+    <string name="font_reset_description">Thao tác này sẽ gỡ phông tùy chỉnh hiện tại và quay về phông hệ thống. Các phông đã tải vẫn được giữ lại.</string>
+    <string name="font_reboot">Khởi động lại thiết bị</string>
+    <string name="font_reboot_title">Khởi động lại để hoàn tất</string>
+    <string name="font_reboot_description">Khởi động lại thiết bị để áp dụng phông chữ hoặc kiểu emoji mới ở mọi nơi.</string>
+    <string name="font_restart_ui">Khởi động lại SystemUI</string>
+    <string name="font_restart_ui_description">Khởi động lại SystemUI để cập nhật phông chữ mới trên thanh trạng thái và hệ thống.</string>
+    <string name="font_later">Để sau</string>
+    <string name="font_emoji">Kiểu emoji</string>
+    <string name="font_emoji_applied">Đã cập nhật kiểu emoji</string>
+    <string name="font_action_failed">Đã xảy ra lỗi</string>
+    <string name="font_close">Đóng</string>
+    <plurals name="font_collection_count">
+        <item quantity="one">%d phông chữ</item>
+        <item quantity="other">%d phông chữ</item>
+    </plurals>
+</resources>

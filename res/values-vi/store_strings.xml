@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0 --><resources>
+    <string name="make_it">Tạo dấu ấn</string>
+    <string name="yours">của bạn.</string>
+    <string name="store_intro">Chi tiết nhỏ. Cảm giác hoàn toàn mới.</string>
+    <string name="browse_categories">Khám phá theo danh mục</string>
+    <string name="your_setup">Thiết lập của bạn</string>
+    <string name="your_setup_description">Mọi chi tiết tạo nên phong cách riêng.</string>
+    <string name="your_collection">Bộ sưu tập của bạn</string>
+    <string name="view_all">Xem tất cả</string>
+    <string name="view_collection">Xem tất cả %s</string>
+    <string name="featured_page">Chủ đề nổi bật %1$d/%2$d: %3$s</string>
+    <string name="collection_hint">Tìm phong cách mới và biến nó thành của riêng bạn.</string>
+    <string name="find_your_style">Tìm phong cách của bạn</string>
+    <string name="search_description">Tìm chủ đề, tác giả hoặc diện mạo mới.</string>
+    <string name="remove_search">Xóa %s khỏi tìm kiếm gần đây</string>
+    <string name="available">Khám phá</string>
+    <string name="built_in">Có sẵn</string>
+    <string name="update_available">Có bản cập nhật</string>
+    <string name="download_progress">Đang tải %d%%</string>
+    <string name="ready_to_install">Sẵn sàng cài đặt</string>
+    <string name="theme_by_author">bởi %s</string>
+    <string name="about_theme">Thông tin chủ đề</string>
+    <string name="theme_version">Phiên bản</string>
+    <string name="theme_size">Dung lượng tải</string>
+    <string name="customize_components">Tùy chỉnh theo ý bạn</string>
+    <string name="customize_components_description">Chọn những thành phần muốn dùng từ chủ đề này.</string>
+    <string name="setup_title">Dành riêng cho bạn.</string>
+    <string name="setup_description">Các phong cách đang dùng, gói gọn một nơi.</string>
+    <string name="current_component_source">Đang dùng %s</string>
+    <string name="explore_themes">Khám phá chủ đề</string>
+    <string name="navbar_styles_title">Kiểu thanh điều hướng</string>
+    <string name="navbar_styles_description">Chọn giao diện cho nút Quay lại, Trang chủ và Gần đây. Nhấn để áp dụng.</string>
+    <string name="navbar_navigation_hint">Hiển thị khi dùng điều hướng 3 nút.</string>
+    <string name="navbar_default">Mặc định</string>
+    <string name="navbar_choose_style">Chọn kiểu của bạn</string>
+    <string name="navbar_tap_to_apply">Nhấn để áp dụng</string>
+    <string name="navbar_applying">Đang áp dụng…</string>
+    <string name="navbar_loading">Đang tải kiểu thanh điều hướng…</string>
+    <string name="navbar_preview_unavailable">Không có bản xem trước</string>
+    <string name="navbar_load_failed">Không thể tải kiểu thanh điều hướng. Hãy thử lại.</string>
+    <string name="navbar_apply_failed">Không thể áp dụng kiểu thanh điều hướng này. Hãy thử lại.</string>
+    <plurals name="theme_count">
+        <item quantity="one">%d chủ đề</item>
+        <item quantity="other">%d chủ đề</item>
+    </plurals>
+    <plurals name="search_result_count">
+        <item quantity="one">%d kết quả</item>
+        <item quantity="other">%d kết quả</item>
+    </plurals>
+    <plurals name="active_component_count">
+        <item quantity="one">%d thành phần đang dùng</item>
+        <item quantity="other">%d thành phần đang dùng</item>
+    </plurals>
+</resources>
