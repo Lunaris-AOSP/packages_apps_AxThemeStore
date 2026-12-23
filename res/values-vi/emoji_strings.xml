@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0 --><resources>
+    <string name="emoji_stock">Mặc định</string>
+    <string name="emoji_description">Chọn kiểu emoji riêng hoặc tải kiểu mới.</string>
+    <string name="emoji_current">Emoji hiện tại</string>
+    <string name="emoji_import">Chọn phông emoji</string>
+    <string name="emoji_import_description">Xem trước tệp phông emoji TTF từ thiết bị</string>
+    <string name="emoji_online">Trực tuyến</string>
+    <string name="emoji_search">Tìm kiểu emoji</string>
+    <string name="emoji_selected">Đã chọn</string>
+    <string name="emoji_apply">Áp dụng emoji</string>
+    <string name="emoji_apply_description">Các ứng dụng dùng emoji hệ thống sẽ đổi sang kiểu này khi khởi động lại. Bạn có thể khởi động lại SystemUI và ứng dụng đang chạy sau khi áp dụng.</string>
+    <string name="emoji_download">Tải xuống</string>
+    <string name="emoji_download_apply">Tải và áp dụng</string>
+    <string name="emoji_delete_download">Xóa bản tải xuống</string>
+    <string name="emoji_reading">Đang chuẩn bị xem trước emoji</string>
+    <string name="emoji_applying">Đang áp dụng %1$s</string>
+    <string name="emoji_downloading">Đang tải %1$s</string>
+    <string name="emoji_downloaded_message">Đã tải %1$s. Xem trong mục Trên thiết bị.</string>
+    <string name="emoji_deleting">Đang xóa bản tải emoji</string>
+    <string name="emoji_deleted">Đã xóa bản tải emoji</string>
+    <string name="emoji_restoring">Đang khôi phục emoji mặc định</string>
+    <string name="emoji_restore">Dùng emoji mặc định</string>
+    <string name="emoji_restore_title">Khôi phục emoji mặc định?</string>
+    <string name="emoji_restore_description">Emoji mặc định sẽ quay lại sau khi khởi động lại SystemUI và ứng dụng. Emoji đã chép vào ứng dụng sẽ được khôi phục và dịch vụ tải phông sẽ bật lại. Các bản tải đã lưu vẫn được giữ nguyên.</string>
+    <string name="emoji_restart">Khởi động lại SystemUI và ứng dụng</string>
+    <string name="emoji_restart_pending">Khởi động lại để dùng emoji đã chọn trong ứng dụng đang chạy.</string>
+    <string name="emoji_restart_description">Thao tác này khởi động lại SystemUI và đóng các ứng dụng đang chạy để tải emoji mới. Dịch vụ Google Play và ứng dụng hệ thống quan trọng vẫn tiếp tục chạy. Nếu chọn Để sau, ứng dụng sẽ đổi vào lần mở tới.</string>
+    <string name="emoji_update_apps">Cập nhật emoji trong ứng dụng</string>
+    <string name="emoji_apps_description">Áp dụng emoji của bạn cho ứng dụng dùng phông riêng.</string>
+    <string name="emoji_apps_confirmation">Thao tác này thay thế phông emoji trong các ứng dụng như Facebook, Messenger và xóa bộ nhớ đệm phông của chúng. Ứng dụng liên quan có thể bị đóng. Trình cung cấp phông của Google sẽ tắt cho đến khi bạn khôi phục emoji mặc định.</string>
+    <string name="emoji_updating_apps">Đang cập nhật emoji trong ứng dụng</string>
+    <string name="emoji_catalog_failed">Không thể tải emoji trực tuyến. Các kiểu đã lưu vẫn dùng được.</string>
+    <string name="emoji_retry">Nhấn để thử lại</string>
+    <string name="emoji_no_results">Không có kiểu emoji phù hợp</string>
+    <string name="emoji_invalid_file">Vui lòng chọn tệp phông TTF hợp lệ có chứa emoji.</string>
+    <string name="emoji_not_installed">Hãy chọn và áp dụng một phông emoji trước.</string>
+    <string name="emoji_updater_disabled">Thiết bị này không hỗ trợ emoji tùy chỉnh.</string>
+    <string name="emoji_verification_failed">Không thể bảo vệ phông emoji đã chọn. Hãy thử tệp khác.</string>
+    <string name="emoji_download_failed">Không thể tải phông emoji này. Vui lòng kiểm tra kết nối và thử lại.</string>
+    <string name="emoji_checksum_failed">Phông đã tải không khớp với danh mục. Vui lòng tải lại.</string>
+    <string name="emoji_state_failed">Không thể lưu lựa chọn emoji. Vui lòng thử lại.</string>
+    <string name="emoji_operation_failed">Không thể cập nhật emoji. Vui lòng thử lại.</string>
+    <plurals name="emoji_apps_updated">
+        <item quantity="one">Đã cập nhật %d phông emoji trong ứng dụng</item>
+        <item quantity="other">Đã cập nhật %d phông emoji trong ứng dụng</item>
+    </plurals>
+</resources>
