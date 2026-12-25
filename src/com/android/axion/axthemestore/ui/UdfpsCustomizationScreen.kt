@@ -143,6 +143,7 @@ fun UdfpsCustomizationScreen(
                         },
                         onRemoveImage = viewModel::removeCustomImage,
                         onShowOnAodChange = viewModel::setShowIconOnAod,
+                        onAnimationEnabledChange = viewModel::setAnimationEnabled,
                         onRemoveIcon = {
                             storeViewModel.clearCategoryTheme(UdfpsSettings.CATEGORY_ICON)
                         },
@@ -278,7 +279,7 @@ private fun SensorCard(
     onReset: () -> Unit,
 ) {
     val config = state.config
-    val hasAnimation = config.animationPackage != null
+    val hasAnimation = config.animationEnabled && config.animationPackage != null
     var aod by rememberSaveable { mutableStateOf(false) }
     var pressed by remember { mutableStateOf(false) }
     var playToggled by rememberSaveable { mutableStateOf(false) }
@@ -383,7 +384,10 @@ private fun SensorCard(
                 )
                 if (!hasAnimation) {
                     Text(
-                        stringResource(R.string.udfps_need_animation),
+                        stringResource(
+                            if (config.animationEnabled) R.string.udfps_need_animation
+                            else R.string.udfps_animation_off
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -443,6 +447,7 @@ private fun UdfpsOptions(
     onPickImage: () -> Unit,
     onRemoveImage: () -> Unit,
     onShowOnAodChange: (Boolean) -> Unit,
+    onAnimationEnabledChange: (Boolean) -> Unit,
     onRemoveIcon: () -> Unit,
     onRemoveAnimation: () -> Unit,
 ) {
@@ -450,7 +455,7 @@ private fun UdfpsOptions(
     val hasImage = config.customImagePath != null
     val canRemoveIcon = !hasImage && config.iconPackage != null
     val canRemoveAnimation = config.animationPackage != null
-    val count = 2 + listOf(hasImage, canRemoveIcon, canRemoveAnimation).count { it }
+    val count = 3 + listOf(hasImage, canRemoveIcon, canRemoveAnimation).count { it }
     var index = 0
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         UdfpsActionRow(
@@ -475,38 +480,26 @@ private fun UdfpsOptions(
                 onClick = onRemoveImage,
             )
         }
-        Surface(
-            shape = storeGroupedShape(index++, count),
-            color = MaterialTheme.colorScheme.surfaceBright,
-        ) {
-            Row(
-                Modifier.fillMaxWidth()
-                    .toggleable(
-                        value = config.showIconOnAod,
-                        enabled = config.hasCustomIcon,
-                        role = Role.Switch,
-                        onValueChange = onShowOnAodChange,
-                    )
-                    .alpha(if (config.hasCustomIcon) 1f else 0.6f)
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                UdfpsRowContent(
-                    stringResource(R.string.udfps_show_on_aod),
-                    stringResource(
-                        if (config.hasCustomIcon) R.string.udfps_show_on_aod_summary
-                        else R.string.udfps_show_on_aod_unavailable
-                    ),
-                    Icons.Default.Nightlight,
-                )
-                ExpressiveSwitch(
-                    checked = config.showIconOnAod,
-                    onCheckedChange = null,
-                    enabled = config.hasCustomIcon,
-                )
-            }
-        }
+        UdfpsSwitchRow(
+            stringResource(R.string.udfps_show_on_aod),
+            stringResource(
+                if (config.hasCustomIcon) R.string.udfps_show_on_aod_summary
+                else R.string.udfps_show_on_aod_unavailable
+            ),
+            Icons.Default.Nightlight,
+            storeGroupedShape(index++, count),
+            checked = config.showIconOnAod,
+            enabled = config.hasCustomIcon,
+            onCheckedChange = onShowOnAodChange,
+        )
+        UdfpsSwitchRow(
+            stringResource(R.string.udfps_animation_enabled),
+            stringResource(R.string.udfps_animation_enabled_summary),
+            Icons.Default.Animation,
+            storeGroupedShape(index++, count),
+            checked = config.animationEnabled,
+            onCheckedChange = onAnimationEnabledChange,
+        )
         if (canRemoveIcon) {
             UdfpsActionRow(
                 stringResource(R.string.udfps_default_icon),
@@ -520,10 +513,40 @@ private fun UdfpsOptions(
             UdfpsActionRow(
                 stringResource(R.string.udfps_default_animation),
                 null,
-                Icons.Default.MotionPhotosOff,
+                Icons.Default.Restore,
                 storeGroupedShape(index, count),
                 onClick = onRemoveAnimation,
             )
+        }
+    }
+}
+
+@Composable
+private fun UdfpsSwitchRow(
+    title: String,
+    summary: String,
+    icon: ImageVector,
+    shape: Shape,
+    checked: Boolean,
+    enabled: Boolean = true,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceBright) {
+        Row(
+            Modifier.fillMaxWidth()
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange,
+                )
+                .alpha(if (enabled) 1f else 0.6f)
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            UdfpsRowContent(title, summary, icon)
+            ExpressiveSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
         }
     }
 }

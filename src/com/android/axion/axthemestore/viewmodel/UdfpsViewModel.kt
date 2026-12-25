@@ -53,6 +53,7 @@ class UdfpsViewModel(application: Application) : AndroidViewModel(application) {
                     Settings.System.UDFPS_ICON_TYPE,
                     Settings.System.UDFPS_CUSTOM_FP_ICON_PATH,
                     Settings.System.UDFPS_ICON_AOD,
+                    Settings.System.UDFPS_ANIM_ENABLED,
                     Settings.System.UDFPS_ANIM_SIZE,
                     Settings.System.UDFPS_ANIM_OFFSET,
                 )
@@ -78,6 +79,11 @@ class UdfpsViewModel(application: Application) : AndroidViewModel(application) {
                     Log.e(TAG, "Could not read UDFPS settings", e)
                 }
             }
+    }
+
+    fun setAnimationEnabled(enabled: Boolean) {
+        _state.update { it.copy(config = it.config.copy(animationEnabled = enabled)) }
+        write { settings.setAnimationEnabled(enabled) }
     }
 
     fun setAnimationSize(value: Int) {

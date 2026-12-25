@@ -18,6 +18,9 @@
     <string name="udfps_centered">Centered</string>
     <string name="udfps_reset_animation">Reset size and position</string>
     <string name="udfps_need_animation">Apply an animation below to adjust it.</string>
+    <string name="udfps_animation_off">Turn on fingerprint animation to adjust it.</string>
+    <string name="udfps_animation_enabled">Fingerprint animation</string>
+    <string name="udfps_animation_enabled_summary">Animate while you touch the sensor</string>
     <string name="udfps_custom_image">Custom image</string>
     <string name="udfps_custom_image_summary">Use a picture or GIF as your icon</string>
     <string name="udfps_custom_image_active">Shown instead of the theme icon</string>
@@ -28,7 +31,7 @@
     <string name="udfps_icons">Icons</string>
     <string name="udfps_animations">Animations</string>
     <string name="udfps_default_icon">Use default icon</string>
-    <string name="udfps_default_animation">Turn off animation</string>
+    <string name="udfps_default_animation">Use default animation</string>
     <string name="udfps_search_icons">Search icons</string>
     <string name="udfps_search_animations">Search animations</string>
     <string name="udfps_no_themes">Nothing to show</string>

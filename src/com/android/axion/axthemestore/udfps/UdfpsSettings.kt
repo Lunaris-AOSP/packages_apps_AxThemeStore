@@ -25,6 +25,7 @@ data class UdfpsConfig(
     val animationPackage: String? = null,
     val customImagePath: String? = null,
     val showIconOnAod: Boolean = false,
+    val animationEnabled: Boolean = true,
     val animationSize: Int = UdfpsSettings.DEFAULT_SIZE,
     val animationOffset: Int = UdfpsSettings.DEFAULT_OFFSET,
 ) {
@@ -60,11 +61,16 @@ class UdfpsSettings(private val context: Context) {
             animationPackage = overlays?.optString(CATEGORY_ANIMATION)?.ifEmpty { null },
             customImagePath = custom,
             showIconOnAod = getInt(Settings.System.UDFPS_ICON_AOD, 0) != 0,
+            animationEnabled = getInt(Settings.System.UDFPS_ANIM_ENABLED, 1) != 0,
             animationSize =
                 getInt(Settings.System.UDFPS_ANIM_SIZE, DEFAULT_SIZE).coerceIn(SIZE_RANGE),
             animationOffset =
                 getInt(Settings.System.UDFPS_ANIM_OFFSET, DEFAULT_OFFSET).coerceIn(OFFSET_RANGE),
         )
+    }
+
+    fun setAnimationEnabled(enabled: Boolean) {
+        Settings.System.putInt(resolver, Settings.System.UDFPS_ANIM_ENABLED, if (enabled) 1 else 0)
     }
 
     fun setAnimationSize(value: Int) {
