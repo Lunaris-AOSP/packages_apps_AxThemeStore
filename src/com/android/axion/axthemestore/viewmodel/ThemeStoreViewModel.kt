@@ -29,6 +29,7 @@ import com.android.axion.axthemestore.data.model.ThemeInstallState
 import com.android.axion.axthemestore.data.model.ThemeOverlay
 import com.android.axion.axthemestore.data.repository.ThemeRepository
 import com.android.axion.axthemestore.download.ThemeDownloadManager
+import com.android.axion.axthemestore.engine.IconOverrides
 import com.android.axion.axthemestore.engine.ThemeEngineProxy
 import com.android.axion.axthemestore.install.ThemeInstaller
 import kotlinx.coroutines.flow.*
@@ -60,6 +61,9 @@ class ThemeStoreViewModel(application: Application) : AndroidViewModel(applicati
     
     private val _categoryThemes = MutableStateFlow<Map<String, String>>(emptyMap())
     val categoryThemesState: StateFlow<Map<String, String>> = _categoryThemes.asStateFlow()
+
+    private val _iconOverrides = MutableStateFlow(IconOverrides())
+    val iconOverrides: StateFlow<IconOverrides> = _iconOverrides.asStateFlow()
     
     private val _pendingComponentChanges = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
     val pendingComponentChanges: StateFlow<Map<String, Set<String>>> = _pendingComponentChanges.asStateFlow()
@@ -97,6 +101,13 @@ class ThemeStoreViewModel(application: Application) : AndroidViewModel(applicati
         val categoryThemes = themeEngineProxy.getCategoryThemes()
         _categoryThemes.value = categoryThemes
         _enabledComponents.value = categoryThemes.keys
+        _iconOverrides.value = themeEngineProxy.getIconOverrides()
+    }
+
+    fun setIconOverrides(overrides: IconOverrides) {
+        if (themeEngineProxy.setIconOverrides(overrides)) {
+            _iconOverrides.value = overrides
+        }
     }
 
     fun loadThemes(forceRefresh: Boolean = false) {

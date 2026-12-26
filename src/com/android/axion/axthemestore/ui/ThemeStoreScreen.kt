@@ -581,6 +581,7 @@ fun CategoryThemesScreen(
         uiState.themes.filter {
             if (categoryId == "local") it.isLocal else it.category == categoryId
         }
+    val hasSystemIconTheme = remember(themes) { themes.any { it.isSystemIconTheme } }
     AxionScaffold(
         title = name,
         onBackClick = onBackClick,
@@ -623,6 +624,11 @@ fun CategoryThemesScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
+                            }
+                        }
+                        if (hasSystemIconTheme) {
+                            item(key = "icon_override", span = { GridItemSpan(maxLineSpan) }) {
+                                IconOverrideSection(viewModel, Modifier.padding(bottom = 12.dp))
                             }
                         }
                         items(themes, key = { it.id }) { theme ->

@@ -31,6 +31,12 @@
     <string name="setup_description">Your active styles, all in one place.</string>
     <string name="current_component_source">Currently using %s</string>
     <string name="explore_themes">Explore themes</string>
+    <string name="icon_override_title">Wi-Fi and signal</string>
+    <string name="icon_override_description">Applies to all system icon packs. Wi-Fi and signal styles you select yourself always stay.</string>
+    <string name="override_wifi_icon">Override Wi-Fi icon</string>
+    <string name="override_wifi_icon_summary">Let system icon packs replace the Wi-Fi icon</string>
+    <string name="override_signal_icon">Override signal icon</string>
+    <string name="override_signal_icon_summary">Let system icon packs replace the signal icon</string>
     <string name="navbar_styles_title">Navbar style</string>
     <string name="navbar_styles_description">Choose a look for Back, Home and Recents. Tap a style to apply it.</string>
     <string name="navbar_navigation_hint">Visible with 3-button navigation.</string>

@@ -96,6 +96,9 @@ fun InstalledComponentsScreen(viewModel: ThemeStoreViewModel, onBackClick: () ->
                     }
                 }
             }
+            item(key = "icon_override") {
+                IconOverrideSection(viewModel, Modifier.padding(top = 24.dp))
+            }
             item(key = "heading") {
                 StoreSectionHeading(
                     stringResource(R.string.active_theme_components),

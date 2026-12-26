@@ -17,6 +17,7 @@
 package com.android.axion.axthemestore.data.model
 
 import android.graphics.drawable.Drawable
+import com.android.axion.axthemestore.engine.ThemeEngineProxy.Companion.OVERLAY_CATEGORY_PREFIX
 
 data class ThemesResponse(
     val version: Int = 0,
@@ -57,6 +58,13 @@ data class Theme(
     
     val isLocal: Boolean
         get() = category == "local" || id.startsWith("local_")
+
+    val isSystemIconTheme: Boolean
+        get() = category == "icon_themes" || overlays.any { overlay ->
+            (overlay.targets + overlay.componentId).any {
+                it.removePrefix(OVERLAY_CATEGORY_PREFIX) in StandardComponents.SYSTEM_ICONS
+            }
+        }
 
     val isUdfps: Boolean
         get() = category == StandardComponents.UDFPS_ICON ||
@@ -128,6 +136,14 @@ object StandardComponents {
 
     const val ANDROID_FRAMEWORK = "android"
     const val SYSTEMUI = "systemui"
+
+    val SYSTEM_ICONS = setOf(
+        ANDROID_FRAMEWORK,
+        SYSTEMUI,
+        "systemui_icons",
+        "icon_pack.android",
+        "icon_pack.systemui",
+    )
 
     const val UI_QS = "ui_qs"
     const val UI_VOLUME = "ui_volume"

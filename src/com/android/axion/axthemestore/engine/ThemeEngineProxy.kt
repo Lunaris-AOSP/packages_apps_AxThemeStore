@@ -25,6 +25,7 @@ import android.os.HandlerThread
 import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
+import org.json.JSONException
 import org.json.JSONObject
 
 class ThemeEngineProxy(private val context: Context) {
@@ -134,8 +135,37 @@ class ThemeEngineProxy(private val context: Context) {
         }
     }
 
+    private fun readRawConfig(): JSONObject {
+        val json = Settings.Secure.getString(context.contentResolver, SETTINGS_THEME_ENGINE_DATA)
+        if (json.isNullOrBlank()) return JSONObject()
+        return try {
+            JSONObject(json)
+        } catch (e: JSONException) {
+            Log.e(TAG, "Discarding malformed theme config", e)
+            JSONObject()
+        }
+    }
+
+    fun getIconOverrides(): IconOverrides {
+        val json = readRawConfig()
+        return IconOverrides(
+            wifi = json.optBoolean(ThemeEngine.KEY_OVERRIDE_WIFI_ICON, true),
+            signal = json.optBoolean(ThemeEngine.KEY_OVERRIDE_SIGNAL_ICON, true),
+        )
+    }
+
+    fun setIconOverrides(overrides: IconOverrides): Boolean =
+        Settings.Secure.putString(
+            context.contentResolver,
+            SETTINGS_THEME_ENGINE_DATA,
+            readRawConfig()
+                .put(ThemeEngine.KEY_OVERRIDE_WIFI_ICON, overrides.wifi)
+                .put(ThemeEngine.KEY_OVERRIDE_SIGNAL_ICON, overrides.signal)
+                .toString(),
+        )
+
     private fun serializeConfig(config: ThemeEngineConfig): String {
-        val json = JSONObject()
+        val json = readRawConfig()
         json.put("version", config.version)
         json.put("systemThemeIcons", config.iconTheme)
         val targetsArr = org.json.JSONArray()
@@ -426,6 +456,11 @@ data class ThemeEngineConfig(
     val iconTheme: String? = null,
     val iconThemeTargets: List<String> = emptyList(),
     val categoryThemes: Map<String, String> = emptyMap(),
+)
+
+data class IconOverrides(
+    val wifi: Boolean = true,
+    val signal: Boolean = true
 )
 
 data class ThemeCategoryConfig(

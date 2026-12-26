@@ -222,6 +222,9 @@ fun ThemeDetailScreen(theme: Theme, viewModel: ThemeStoreViewModel, onBackClick:
                     }
                 }
             }
+            if (theme.isSystemIconTheme) {
+                IconOverrideSection(viewModel)
+            }
             if (theme.tags.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     StoreSectionHeading(
